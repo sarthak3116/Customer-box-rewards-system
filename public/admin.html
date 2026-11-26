@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Box Rewards · Admin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin">
+  <header class="top">
+    <h1>Box Rewards · Admin</h1>
+    <button type="button" id="logout" class="link" hidden>Log out</button>
+  </header>
+
+  <main>
+    <section id="login" class="card narrow" hidden>
+      <h2>Owner login</h2>
+      <form id="login-form" novalidate>
+        <label>Admin password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Log in</button>
+      </form>
+      <p id="login-msg" class="message" hidden></p>
+    </section>
+
+    <section id="app" hidden>
+      <p id="msg" class="message" hidden role="status"></p>
+
+      <div id="stats" class="stats"></div>
+
+      <div class="card">
+        <h2>Reward requests</h2>
+        <table><thead><tr><th>#</th><th>Customer</th><th>Reward</th><th class="num">Points</th><th>Requested</th><th>Status</th><th></th></tr></thead>
+          <tbody id="redemptions"></tbody></table>
+      </div>
+
+      <div class="card">
+        <h2>Suspicious activity</h2>
+        <p class="hint">Recent failed claim attempts. Many failures from one customer or IP address suggest someone is guessing codes; "already claimed" may mean a code was copied or a box was opened before sale.</p>
+        <table><thead><tr><th>When</th><th>Customer</th><th>IP address</th><th>Result</th><th>Code ends</th></tr></thead>
+          <tbody id="attempts"></tbody></table>
+      </div>
+
+      <div class="card">
+        <h2>Customers</h2>
+        <table><thead><tr><th>Customer</th><th class="num">Balance</th><th class="num">Codes</th><th class="num">Failed (24 h)</th><th>Status</th><th></th></tr></thead>
+          <tbody id="customers"></tbody></table>
+      </div>
+
+      <div class="card">
+        <h2>Code batches</h2>
+        <form id="batch-form" class="inline" novalidate>
+          <label>Product <select name="productId" id="batch-product" required></select></label>
+          <label>Quantity <input name="quantity" type="number" min="1" max="10000" value="100" required></label>
+          <label class="grow">Note <input name="note" type="text" maxlength="200" placeholder="e.g. Print run 12, Nov 2026"></label>
+          <button type="submit">Generate codes</button>
+        </form>
+        <p class="hint">The codes are downloaded once as a CSV file for printing. They are not stored in readable form and cannot be shown again.</p>
+        <table><thead><tr><th>#</th><th>Product</th><th>Note</th><th class="num">Codes</th><th class="num">Claimed</th><th>Created</th><th>Status</th><th></th></tr></thead>
+          <tbody id="batches"></tbody></table>
+      </div>
+
+      <div class="card">
+        <h2>Products</h2>
+        <form id="product-form" class="inline" novalidate>
+          <label class="grow">Name <input name="name" type="text" maxlength="100" required></label>
+          <label>SKU <input name="sku" type="text" maxlength="40" required></label>
+          <label>Points per box <input name="points" type="number" min="1" required></label>
+          <button type="submit">Add product</button>
+        </form>
+        <table><thead><tr><th>Name</th><th>SKU</th><th class="num">Points per box</th></tr></thead>
+          <tbody id="products"></tbody></table>
+      </div>
+
+      <div class="card">
+        <h2>Rewards catalogue</h2>
+        <form id="reward-form" class="inline" novalidate>
+          <label class="grow">Name <input name="name" type="text" maxlength="100" required></label>
+          <label class="grow">Description <input name="description" type="text" maxlength="500"></label>
+          <label>Points cost <input name="pointsCost" type="number" min="1" required></label>
+          <label>Stock <input name="stock" type="number" min="0" placeholder="unlimited"></label>
+          <button type="submit">Add reward</button>
+        </form>
+        <table><thead><tr><th>Reward</th><th class="num">Cost</th><th class="num">Stock</th><th>Shown to customers</th><th></th></tr></thead>
+          <tbody id="rewards"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <script src="/common.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

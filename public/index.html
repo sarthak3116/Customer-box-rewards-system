@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Box Rewards</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Box Rewards</h1>
+    <button type="button" id="logout" class="link" hidden>Log out</button>
+  </header>
+
+  <main>
+    <!-- Signed out -->
+    <section id="signed-out" hidden>
+      <p class="lead">Find the code printed inside your box and turn it into points for free rewards.</p>
+      <p id="code-waiting" class="message info" hidden></p>
+
+      <div class="card">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tab-login" aria-selected="true">Log in</button>
+          <button type="button" role="tab" id="tab-signup" aria-selected="false">Create account</button>
+        </div>
+
+        <form id="login-form" novalidate>
+          <label>Email <input name="email" type="email" autocomplete="email" required></label>
+          <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+          <button type="submit">Log in</button>
+        </form>
+
+        <form id="signup-form" novalidate hidden>
+          <label>Name <input name="name" type="text" autocomplete="name" maxlength="80" required></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required></label>
+          <label>Password <span class="hint">(at least 8 characters)</span>
+            <input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+          <button type="submit">Create account</button>
+        </form>
+        <p id="auth-msg" class="message" hidden></p>
+      </div>
+    </section>
+
+    <!-- Signed in -->
+    <section id="signed-in" hidden>
+      <div class="card balance">
+        <p>Hello, <strong id="me-name"></strong></p>
+        <p class="points"><span id="me-balance">0</span> points</p>
+        <p id="me-suspended" class="message error" hidden>Your account is suspended. Please contact customer support.</p>
+      </div>
+
+      <div class="card">
+        <h2>Claim a code</h2>
+        <form id="claim-form" class="inline" novalidate>
+          <label class="grow">Code from inside the box
+            <input name="code" id="claim-code" type="text" placeholder="XXXX-XXXX-XXXX" autocomplete="off"
+                   autocapitalize="characters" spellcheck="false" required></label>
+          <button type="submit">Claim</button>
+        </form>
+        <p id="claim-msg" class="message" hidden></p>
+      </div>
+
+      <div class="card">
+        <h2>Rewards</h2>
+        <p id="redeem-msg" class="message" hidden></p>
+        <ul id="rewards" class="rewards"></ul>
+      </div>
+
+      <div class="card">
+        <h2>My rewards</h2>
+        <table><thead><tr><th>Reward</th><th>Points</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody id="my-redemptions"></tbody></table>
+      </div>
+
+      <div class="card">
+        <h2>Points history</h2>
+        <table><thead><tr><th>Date</th><th>What</th><th class="num">Points</th></tr></thead>
+          <tbody id="history"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <script src="/common.js"></script>
+  <script src="/customer.js"></script>
+</body>
+</html>
