@@ -18,8 +18,15 @@ function text(value, { field, min = 1, max = 200 }) {
   return s;
 }
 
+/** Strict integer parsing: Number() would turn "" into 0, true into 1 and [5] into 5. */
+function toInt(value) {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'string' && /^\s*-?\d+\s*$/.test(value)) return Number(value);
+  return NaN;
+}
+
 function wholeNumber(value, { field, min, max }) {
-  const n = Number(value);
+  const n = toInt(value);
   if (!Number.isInteger(n) || n < min || n > max) {
     throw new LoyaltyError(400, `${field} must be a whole number from ${min} to ${max}.`);
   }
@@ -272,7 +279,7 @@ function createApp({ config, db, loginLimiter = new auth.LoginLimiter() }) {
 
   app.post('/api/admin/customers/:id/adjust', (req, res) => {
     const note = typeof req.body.note === 'string' ? req.body.note.trim().slice(0, 200) : '';
-    res.json(loyalty.adjustPoints(db, { customerId: idParam(req), points: Number(req.body.points), note }));
+    res.json(loyalty.adjustPoints(db, { customerId: idParam(req), points: toInt(req.body.points), note }));
   });
 
   // ---- Errors -------------------------------------------------------------------------------
