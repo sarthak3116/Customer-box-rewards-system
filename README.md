@@ -6,7 +6,7 @@ A loyalty system for a factory whose products are sold in boxes. Each box contai
 
 | Customer page (phone) | Owner dashboard |
 | --- | --- |
-| ![Customer page: QR landing and signed-in view](docs/customer-page.png) | ![Owner dashboard](docs/admin-dashboard.png) |
+| ![Customer page: QR landing and signed-in view](docs/login.png) (docs/display.png) | ![Owner dashboard](docs/adlog.png) (docs/ad.png) |
 
 ## How it answers the brief
 

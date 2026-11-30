@@ -1,78 +1,484 @@
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f5f4; color: #1c1917; line-height: 1.45; }
-main { max-width: 40rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
-.admin main { max-width: 72rem; }
 
-.top { display: flex; align-items: center; justify-content: space-between; padding: .75rem 1rem; background: #14532d; color: #fff; }
-.top h1 { font-size: 1.2rem; margin: 0; }
-.top .link { color: #fff; }
-h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
-.lead { color: #44403c; }
-.hint { color: #57534e; font-size: .875rem; font-weight: 400; }
-.mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
-
-.card { background: #fff; border: 1px solid #e7e5e4; border-radius: .75rem; padding: 1rem; margin-bottom: 1rem; overflow-x: auto; }
-.card.narrow { max-width: 24rem; margin: 2rem auto; }
-
-label { display: block; font-weight: 600; margin: 0 0 .75rem; }
-input, select {
-  display: block; width: 100%; margin-top: .3rem; font: inherit; font-weight: 400;
-  padding: .55rem .7rem; border: 1px solid #d6d3d1; border-radius: .5rem; background: #fff;
+/* =====================================
+   GLOBAL STYLING
+===================================== */
+* {
+    box-sizing: border-box;
 }
-#claim-code { font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .05em; text-transform: uppercase; }
-form.inline { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; margin-bottom: .5rem; }
-form.inline label { margin: 0; }
-form.inline .grow { flex: 1 1 12rem; }
 
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f1f3f9;
+    color: #20243a;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+}
+
+.admin main {
+    max-width: 75rem;
+}
+
+/* =====================================
+   TOP NAVIGATION
+===================================== */
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background: #171b36;
+    color: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .12);
+}
+
+.top h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: .3px;
+}
+
+.top .link {
+    color: #c4b5fd;
+}
+
+h2 {
+    font-size: 1.25rem;
+    margin: 0 0 1rem;
+    color: #242947;
+}
+
+.lead {
+    color: #626982;
+}
+
+.hint {
+    color: #858ba0;
+    font-size: .875rem;
+    font-weight: 400;
+}
+
+.mono {
+    font-family: "Consolas", monospace;
+}
+
+/* =====================================
+   CARDS
+===================================== */
+.card {
+    background: #ffffff;
+    border: 1px solid #e5e8f2;
+    border-radius: 14px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    overflow-x: auto;
+    box-shadow: 0 4px 15px rgba(30, 38, 80, .045);
+}
+
+.card.narrow {
+    max-width: 25rem;
+    margin: 3rem auto;
+}
+
+/* =====================================
+   FORMS
+===================================== */
+label {
+    display: block;
+    font-weight: 600;
+    margin: 0 0 .85rem;
+    color: #353b57;
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    margin-top: .35rem;
+    font: inherit;
+    font-weight: 400;
+    padding: .7rem .85rem;
+    border: 1px solid #dce0ed;
+    border-radius: 9px;
+    background: #fafbff;
+    color: #20243a;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+#claim-code {
+    font-family: "Consolas", monospace;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+form.inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .85rem;
+    align-items: flex-end;
+    margin-bottom: .75rem;
+}
+
+form.inline label {
+    margin: 0;
+}
+
+form.inline .grow {
+    flex: 1 1 12rem;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
 button {
-  font: inherit; font-weight: 600; border: 0; border-radius: .5rem; cursor: pointer;
-  padding: .55rem 1rem; background: #15803d; color: #fff;
+    font: inherit;
+    font-weight: 600;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    padding: .7rem 1.15rem;
+    background: #6254d9;
+    color: #ffffff;
+    transition: background .2s, transform .2s, box-shadow .2s;
 }
-button:disabled { background: #a8a29e; cursor: not-allowed; }
-button.secondary { background: #e7e5e4; color: #1c1917; }
-button.danger { background: #b91c1c; }
-button.link { background: none; padding: 0; font-weight: 400; text-decoration: underline; color: #15803d; }
-input:focus-visible, select:focus-visible, button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
-td.actions { white-space: nowrap; }
-td.actions button + button { margin-left: .4rem; }
 
-.tabs { display: flex; gap: .5rem; margin-bottom: 1rem; }
-.tabs button { background: #e7e5e4; color: #1c1917; flex: 1; }
-.tabs button[aria-selected="true"] { background: #15803d; color: #fff; }
+button:hover:not(:disabled) {
+    background: #5042c4;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(98, 84, 217, .2);
+}
 
-.message { padding: .6rem .8rem; border-radius: .5rem; margin: .75rem 0 0; font-weight: 600; }
-.message.error { background: #fef2f2; color: #b91c1c; }
-.message.success { background: #f0fdf4; color: #15803d; }
-.message.info { background: #eff6ff; color: #1d4ed8; }
-#msg { margin: 0 0 1rem; }
+button:disabled {
+    background: #b8bbca;
+    cursor: not-allowed;
+}
 
-.balance { text-align: center; }
-.balance p { margin: 0; }
-.points { font-size: 2.5rem; font-weight: 700; color: #15803d; }
+button.secondary {
+    background: #e9ebf5;
+    color: #343952;
+}
 
-.rewards { list-style: none; margin: 0; padding: 0; }
-.rewards li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 0; border-top: 1px solid #f5f5f4; }
-.rewards li:first-child { border-top: 0; }
-.rewards p { margin: .1rem 0 0; }
-.rewards button { white-space: nowrap; }
+button.secondary:hover:not(:disabled) {
+    background: #dce0ef;
+}
 
-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid #f0efee; vertical-align: top; }
-th { color: #57534e; font-weight: 600; white-space: nowrap; }
-.num { text-align: right; }
-td.pos { color: #15803d; }
-td.neg { color: #b91c1c; }
-tr.flag td { background: #fef2f2; }
-tr.muted td { color: #a8a29e; }
+button.danger {
+    background: #dc4960;
+}
 
-.badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .8rem; font-weight: 600; background: #e7e5e4; }
-.badge.pending { background: #fef3c7; color: #92400e; }
-.badge.fulfilled, .badge.active { background: #dcfce7; color: #166534; }
-.badge.rejected, .badge.suspended, .badge.void { background: #fee2e2; color: #991b1b; }
+button.danger:hover:not(:disabled) {
+    background: #c52f48;
+}
 
-.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .75rem; margin-bottom: 1rem; }
-.stat { background: #fff; border: 1px solid #e7e5e4; border-radius: .75rem; padding: .75rem 1rem; }
-.stat span { display: block; color: #57534e; font-size: .85rem; }
-.stat strong { font-size: 1.4rem; }
-.stat.warn { border-color: #f59e0b; background: #fffbeb; }
-[hidden] { display: none !important; }
+button.link {
+    background: none;
+    padding: 0;
+    font-weight: 500;
+    text-decoration: underline;
+    color: #6254d9;
+    box-shadow: none;
+    transform: none;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+    outline: 3px solid #a99cff;
+    outline-offset: 3px;
+}
+
+td.actions {
+    white-space: nowrap;
+}
+
+td.actions button + button {
+    margin-left: .4rem;
+}
+
+/* =====================================
+   TABS
+===================================== */
+.tabs {
+    display: flex;
+    gap: .65rem;
+    margin-bottom: 1.25rem;
+    padding: .4rem;
+    background: #e7e9f3;
+    border-radius: 11px;
+}
+
+.tabs button {
+    background: transparent;
+    color: #626982;
+    flex: 1;
+    border-radius: 8px;
+}
+
+.tabs button:hover:not(:disabled) {
+    background: #ffffff;
+    color: #6254d9;
+    box-shadow: none;
+    transform: none;
+}
+
+.tabs button[aria-selected="true"] {
+    background: #6254d9;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(98, 84, 217, .2);
+}
+
+/* =====================================
+   NOTIFICATION MESSAGES
+===================================== */
+.message {
+    padding: .75rem 1rem;
+    border-radius: 9px;
+    margin: .85rem 0 0;
+    font-weight: 600;
+}
+
+.message.error {
+    background: #fff0f1;
+    color: #c52f48;
+    border-left: 4px solid #dc4960;
+}
+
+.message.success {
+    background: #eafaf2;
+    color: #168451;
+    border-left: 4px solid #24a36a;
+}
+
+.message.info {
+    background: #eef3ff;
+    color: #3158b8;
+    border-left: 4px solid #5278e8;
+}
+
+#msg {
+    margin: 0 0 1rem;
+}
+
+/* =====================================
+   BALANCE & POINTS
+===================================== */
+.balance {
+    text-align: center;
+}
+
+.balance p {
+    margin: 0;
+}
+
+.points {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #6254d9;
+    letter-spacing: -1px;
+}
+
+/* =====================================
+   REWARDS
+===================================== */
+.rewards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rewards li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: .85rem 0;
+    border-top: 1px solid #edf0f6;
+}
+
+.rewards li:first-child {
+    border-top: 0;
+}
+
+.rewards p {
+    margin: .1rem 0 0;
+    color: #747b91;
+}
+
+.rewards button {
+    white-space: nowrap;
+}
+
+/* =====================================
+   TABLES
+===================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+    background: #ffffff;
+}
+
+th,
+td {
+    text-align: left;
+    padding: .75rem .65rem;
+    border-bottom: 1px solid #edf0f6;
+    vertical-align: top;
+}
+
+th {
+    color: #515873;
+    font-weight: 700;
+    white-space: nowrap;
+    background: #f5f6fb;
+}
+
+.num {
+    text-align: right;
+}
+
+td.pos {
+    color: #168451;
+    font-weight: 600;
+}
+
+td.neg {
+    color: #dc4960;
+    font-weight: 600;
+}
+
+tr.flag td {
+    background: #fff0f1;
+}
+
+tr.muted td {
+    color: #a6aabc;
+}
+
+/* =====================================
+   STATUS BADGES
+===================================== */
+.badge {
+    display: inline-block;
+    padding: .2rem .65rem;
+    border-radius: 20px;
+    font-size: .78rem;
+    font-weight: 700;
+    background: #e9ebf5;
+    color: #505873;
+}
+
+.badge.pending {
+    background: #fff3d8;
+    color: #a56a09;
+}
+
+.badge.fulfilled,
+.badge.active {
+    background: #dcf8e9;
+    color: #187749;
+}
+
+.badge.rejected,
+.badge.suspended,
+.badge.void {
+    background: #ffe4e8;
+    color: #bd3048;
+}
+
+/* =====================================
+   DASHBOARD STATISTICS
+===================================== */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.stat {
+    background: #ffffff;
+    border: 1px solid #e5e8f2;
+    border-radius: 13px;
+    padding: 1rem 1.15rem;
+    box-shadow: 0 3px 12px rgba(30, 38, 80, .04);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(30, 38, 80, .08);
+}
+
+.stat span {
+    display: block;
+    color: #858ba0;
+    font-size: .85rem;
+    margin-bottom: .35rem;
+}
+
+.stat strong {
+    font-size: 1.55rem;
+    color: #292e4b;
+}
+
+.stat.warn {
+    border-color: #f0bd55;
+    background: #fffaf0;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+@media (max-width: 600px) {
+    .top {
+        padding: .85rem 1rem;
+    }
+
+    .top h1 {
+        font-size: 1.1rem;
+    }
+
+    main {
+        padding: 1rem .75rem 2rem;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+
+    .tabs {
+        gap: .3rem;
+    }
+
+    .tabs button {
+        padding: .6rem .4rem;
+        font-size: .85rem;
+    }
+
+    table {
+        font-size: .82rem;
+    }
+
+    th,
+    td {
+        padding: .6rem .45rem;
+    }
+
+    .rewards li {
+        align-items: flex-start;
+    }
+}
+
+/* =====================================
+   HIDDEN ELEMENTS
+===================================== */
+[hidden] {
+    display: none !important;
+}
